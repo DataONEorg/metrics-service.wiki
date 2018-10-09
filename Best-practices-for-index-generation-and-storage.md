@@ -1,5 +1,3 @@
-# Best practices for index generation and storage
-
 ## General concerns
 - Aggregated events in the order of hundreds of millions
     - Nothing yet
