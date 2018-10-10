@@ -8,6 +8,27 @@
   - The more fields a query_string or multi_match query targets, the slower it is. A common technique to improve search speed over multiple fields is to copy their values into a single field at index time, and then use this field at search time.
     - https://www.elastic.co/guide/en/elasticsearch/reference/current/tune-for-search-speed.html
 
+- Using the string keyword type for identifiers
+  - The fact that some data is numeric does not mean it should always be mapped as a numeric field. The way that Elasticsearch indexes numbers optimizes for range queries while keyword fields are better at term queries. Typically, fields storing identifiers such as an ISBN or any number identifying a record from another database are rarely used in range queries or aggregations. This is why they might benefit from being mapped as keyword rather than as integer or long.
+
+    - https://www.elastic.co/guide/en/elasticsearch/reference/master/tune-for-search-speed.html
+
+- Can Logstash be used to decode JSON Web Tokens?
+  - JWT is base64 encoded: header.payload.signature . There exists a 'Cipher' plugin that can do base64 codec, but it won't validate the signature.
+
+    - https://www.elastic.co/guide/en/logstash/current/plugins-filters-cipher.html
+
+- More generally, how do we do custom scripting in Logstash?
+  - Python language plugin support has been deprecated as of ES 5.0.0
+
+    - https://www.elastic.co/guide/en/elasticsearch/plugins/5.6/lang-python.html
+
+  - Ruby is still in place; Logstash plugins are written as Ruby Gems
+  - ES recommends scripting in Painless
+
+    - https://www.elastic.co/guide/en/logstash/current/transformation.html
+
+
 - Analysis required for report generation
     - Tips for increasing search speed  
         - https://www.elastic.co/guide/en/elasticsearch/reference/current/tune-for-search-speed.html
